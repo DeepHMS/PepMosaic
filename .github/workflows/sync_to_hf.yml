@@ -1,0 +1,3 @@
+          hf upload ${{ vars.HF_SPACE }} . . --repo-type space \
+            --exclude ".git/*" ".github/*" "VoilaShortcut.zip" "launch_the_app.py" "app_early_version.ipynb" "bar_plot.ico" \
+            --commit-message "Sync from GitHub ${{ github.sha }}"
