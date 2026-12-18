@@ -30,6 +30,7 @@ short_description: Peptide-resolved mapping and statistics for proteomics
 | **Peptide of Interest** | Box, violin or bar profile of one peptidoform across groups, plus frequency and fold change. |
 | **Domain track** | User-defined protein domains drawn under every sequence plot, with zoom synced to the plot above. |
 | **Export All** | ZIP of every figure (PNG, SVG, PDF, HTML) plus the data tables. |
+| **Demo Data & Guide** | Simulated DIA-NN demo set with one-click loading, file previews, downloads, a guided walkthrough and input-format instructions. |
 
 **Appearance:** light and dark themes (light uses white backgrounds and black text), one **global font size** that scales ticks, axis titles, legends, colour bars and titles, plus a font family choice. Each figure has its own download menu with PNG (up to 6x scale), SVG, PDF and interactive HTML. Exports can be forced to a white, publication-style background.
 
@@ -39,7 +40,7 @@ short_description: Peptide-resolved mapping and statistics for proteomics
 2. **Metadata CSV**: `File_Name` (identical to the intensity column headers), `Group`, `Sample_Name`.
 3. **FASTA** (optional, recommended): UniProt format; needed for positions, coverage, domains and sequence plots.
 
-A synthetic demo dataset is in `example_data/` and can be loaded from the sidebar.
+A simulated demo dataset in DIA-NN `report.pr_matrix` format (4 proteins, 3 groups x 6 samples) is in `example_data/`. In the app, the **📦 Demo Data & Guide** tab explains it, previews and downloads the files, and loads them with one click.
 
 ## Statistics (Woods plot)
 
