@@ -27,7 +27,7 @@ jobs:
     steps:
       - name: Wake and ping the Space
         env:
-          SPACE_URL: ${{ vars.SPACE_URL }}
+          SPACE_URL: ${{ vars.SPACE_URL || 'https://deepbiswas-pepmosaic.hf.space' }}
         run: |
           if [ -z "$SPACE_URL" ]; then echo "Set the SPACE_URL repository variable first."; exit 1; fi
           for i in 1 2 3 4 5; do
