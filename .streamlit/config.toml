@@ -1,0 +1,42 @@
+# PepMosaic Streamlit configuration (Hugging Face Docker Space)
+
+[server]
+headless = true
+port = 7860
+address = "0.0.0.0"
+# Hugging Face serves the app inside an iframe behind a proxy. Without these two
+# settings, file uploads fail with "AxiosError: Request failed with status code 403".
+enableXsrfProtection = false
+enableCORS = false
+maxUploadSize = 1000
+maxMessageSize = 1000
+enableWebsocketCompression = true
+# Keeps the browser <-> server websocket alive behind the HF proxy so an open tab
+# does not drop with "Connection error" during long idle periods.
+websocketPingInterval = 30
+fileWatcherType = "none"
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[runner]
+fastReruns = true
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "stacktrace"
+
+# ---------------------------------------------------------------------------
+# Theme: the app opens in LIGHT mode (white background, black text).
+# Users can still switch to Dark in the app menu (top right) > Settings.
+# ---------------------------------------------------------------------------
+[theme]
+base = "light"
+primaryColor = "#7B4FD6"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F2F6"
+textColor = "#000000"
+linkColor = "#1F6FD1"
+font = "sans-serif"
+baseRadius = "0.5rem"
