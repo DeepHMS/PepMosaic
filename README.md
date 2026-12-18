@@ -1,13 +1,5 @@
 ---
-title: PepMosaic
-emoji: 🧩
-colorFrom: purple
-colorTo: pink
-sdk: docker
-app_port: 7860
-pinned: true
-license: other
-short_description: Peptide-resolved mapping and statistics for proteomics
+
 ---
 
 <p align="center"><img src="assets/pepmosaic_logo.png" width="160" alt="PepMosaic logo"></p>
