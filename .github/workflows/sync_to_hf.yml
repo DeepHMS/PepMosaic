@@ -1,3 +1,30 @@
-          hf upload ${{ vars.HF_SPACE }} . . --repo-type space \
-            --exclude ".git/*" ".github/*" "VoilaShortcut.zip" "launch_the_app.py" "app_early_version.ipynb" "bar_plot.ico" \
+name: Sync to Hugging Face Space
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Hugging Face CLI
+        run: pip install -U huggingface_hub
+
+      - name: Upload to Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "${{ vars.HF_SPACE }}" ]; then echo "Set the HF_SPACE repository variable (username/PepMosaic)."; exit 1; fi
+          hf upload "${{ vars.HF_SPACE }}" . . --repo-type space \
+            --exclude ".git/*" \
+            --exclude ".github/*" \
+            --exclude "dockignore/*" \
             --commit-message "Sync from GitHub ${{ github.sha }}"
